@@ -1,0 +1,521 @@
+{
+  "sweep": [
+    {
+      "scenario": "static_obstacle",
+      "min_ttc_s": 0.5,
+      "clearance_m": 0.6,
+      "collision": false,
+      "route_completed": false,
+      "rejections": 41,
+      "plans": 45
+    },
+    {
+      "scenario": "static_obstacle",
+      "min_ttc_s": 0.5,
+      "clearance_m": 1.1,
+      "collision": false,
+      "route_completed": false,
+      "rejections": 41,
+      "plans": 45
+    },
+    {
+      "scenario": "static_obstacle",
+      "min_ttc_s": 1.0,
+      "clearance_m": 0.6,
+      "collision": false,
+      "route_completed": false,
+      "rejections": 41,
+      "plans": 45
+    },
+    {
+      "scenario": "static_obstacle",
+      "min_ttc_s": 1.0,
+      "clearance_m": 1.1,
+      "collision": false,
+      "route_completed": false,
+      "rejections": 41,
+      "plans": 45
+    },
+    {
+      "scenario": "static_obstacle",
+      "min_ttc_s": 1.5,
+      "clearance_m": 0.6,
+      "collision": false,
+      "route_completed": false,
+      "rejections": 41,
+      "plans": 45
+    },
+    {
+      "scenario": "static_obstacle",
+      "min_ttc_s": 1.5,
+      "clearance_m": 1.1,
+      "collision": false,
+      "route_completed": false,
+      "rejections": 41,
+      "plans": 45
+    },
+    {
+      "scenario": "static_obstacle",
+      "min_ttc_s": 2.0,
+      "clearance_m": 0.6,
+      "collision": false,
+      "route_completed": false,
+      "rejections": 41,
+      "plans": 45
+    },
+    {
+      "scenario": "static_obstacle",
+      "min_ttc_s": 2.0,
+      "clearance_m": 1.1,
+      "collision": false,
+      "route_completed": false,
+      "rejections": 41,
+      "plans": 45
+    },
+    {
+      "scenario": "lead_vehicle_braking",
+      "min_ttc_s": 0.5,
+      "clearance_m": 0.6,
+      "collision": false,
+      "route_completed": false,
+      "rejections": 19,
+      "plans": 45
+    },
+    {
+      "scenario": "lead_vehicle_braking",
+      "min_ttc_s": 0.5,
+      "clearance_m": 1.1,
+      "collision": false,
+      "route_completed": false,
+      "rejections": 19,
+      "plans": 45
+    },
+    {
+      "scenario": "lead_vehicle_braking",
+      "min_ttc_s": 1.0,
+      "clearance_m": 0.6,
+      "collision": false,
+      "route_completed": false,
+      "rejections": 19,
+      "plans": 45
+    },
+    {
+      "scenario": "lead_vehicle_braking",
+      "min_ttc_s": 1.0,
+      "clearance_m": 1.1,
+      "collision": false,
+      "route_completed": false,
+      "rejections": 19,
+      "plans": 45
+    },
+    {
+      "scenario": "lead_vehicle_braking",
+      "min_ttc_s": 1.5,
+      "clearance_m": 0.6,
+      "collision": false,
+      "route_completed": false,
+      "rejections": 19,
+      "plans": 45
+    },
+    {
+      "scenario": "lead_vehicle_braking",
+      "min_ttc_s": 1.5,
+      "clearance_m": 1.1,
+      "collision": false,
+      "route_completed": false,
+      "rejections": 19,
+      "plans": 45
+    },
+    {
+      "scenario": "lead_vehicle_braking",
+      "min_ttc_s": 2.0,
+      "clearance_m": 0.6,
+      "collision": false,
+      "route_completed": false,
+      "rejections": 19,
+      "plans": 45
+    },
+    {
+      "scenario": "lead_vehicle_braking",
+      "min_ttc_s": 2.0,
+      "clearance_m": 1.1,
+      "collision": false,
+      "route_completed": false,
+      "rejections": 19,
+      "plans": 45
+    }
+  ],
+  "multiseed": [
+    {
+      "planner": "mpc_rollout",
+      "scenario": "curve_clear",
+      "safety": false,
+      "n_seeds": 3,
+      "completion_rate": 1.0,
+      "completion_ci95": 0.0,
+      "collisions_total": 0,
+      "mean_rejections": 0.0
+    },
+    {
+      "planner": "mpc_rollout",
+      "scenario": "curve_clear",
+      "safety": true,
+      "n_seeds": 3,
+      "completion_rate": 1.0,
+      "completion_ci95": 0.0,
+      "collisions_total": 0,
+      "mean_rejections": 6.0
+    },
+    {
+      "planner": "mpc_rollout",
+      "scenario": "intersection_turn",
+      "safety": false,
+      "n_seeds": 3,
+      "completion_rate": 0.0,
+      "completion_ci95": 0.0,
+      "collisions_total": 0,
+      "mean_rejections": 0.0
+    },
+    {
+      "planner": "mpc_rollout",
+      "scenario": "intersection_turn",
+      "safety": true,
+      "n_seeds": 3,
+      "completion_rate": 0.0,
+      "completion_ci95": 0.0,
+      "collisions_total": 0,
+      "mean_rejections": 5.0
+    },
+    {
+      "planner": "mpc_rollout",
+      "scenario": "lead_vehicle_braking",
+      "safety": false,
+      "n_seeds": 3,
+      "completion_rate": 0.0,
+      "completion_ci95": 0.0,
+      "collisions_total": 0,
+      "mean_rejections": 0.0
+    },
+    {
+      "planner": "mpc_rollout",
+      "scenario": "lead_vehicle_braking",
+      "safety": true,
+      "n_seeds": 3,
+      "completion_rate": 0.0,
+      "completion_ci95": 0.0,
+      "collisions_total": 0,
+      "mean_rejections": 0.0
+    },
+    {
+      "planner": "mpc_rollout",
+      "scenario": "narrow_irregular",
+      "safety": false,
+      "n_seeds": 3,
+      "completion_rate": 0.0,
+      "completion_ci95": 0.0,
+      "collisions_total": 0,
+      "mean_rejections": 0.0
+    },
+    {
+      "planner": "mpc_rollout",
+      "scenario": "narrow_irregular",
+      "safety": true,
+      "n_seeds": 3,
+      "completion_rate": 0.0,
+      "completion_ci95": 0.0,
+      "collisions_total": 0,
+      "mean_rejections": 4.0
+    },
+    {
+      "planner": "mpc_rollout",
+      "scenario": "pedestrian_crossing",
+      "safety": false,
+      "n_seeds": 3,
+      "completion_rate": 1.0,
+      "completion_ci95": 0.0,
+      "collisions_total": 0,
+      "mean_rejections": 0.0
+    },
+    {
+      "planner": "mpc_rollout",
+      "scenario": "pedestrian_crossing",
+      "safety": true,
+      "n_seeds": 3,
+      "completion_rate": 1.0,
+      "completion_ci95": 0.0,
+      "collisions_total": 0,
+      "mean_rejections": 1.0
+    },
+    {
+      "planner": "mpc_rollout",
+      "scenario": "s_curve_clear",
+      "safety": false,
+      "n_seeds": 3,
+      "completion_rate": 0.0,
+      "completion_ci95": 0.0,
+      "collisions_total": 0,
+      "mean_rejections": 0.0
+    },
+    {
+      "planner": "mpc_rollout",
+      "scenario": "s_curve_clear",
+      "safety": true,
+      "n_seeds": 3,
+      "completion_rate": 0.0,
+      "completion_ci95": 0.0,
+      "collisions_total": 0,
+      "mean_rejections": 4.0
+    },
+    {
+      "planner": "mpc_rollout",
+      "scenario": "static_obstacle",
+      "safety": false,
+      "n_seeds": 3,
+      "completion_rate": 0.0,
+      "completion_ci95": 0.0,
+      "collisions_total": 0,
+      "mean_rejections": 0.0
+    },
+    {
+      "planner": "mpc_rollout",
+      "scenario": "static_obstacle",
+      "safety": true,
+      "n_seeds": 3,
+      "completion_rate": 0.0,
+      "completion_ci95": 0.0,
+      "collisions_total": 0,
+      "mean_rejections": 4.0
+    },
+    {
+      "planner": "mpc_rollout",
+      "scenario": "straight_clear",
+      "safety": false,
+      "n_seeds": 3,
+      "completion_rate": 1.0,
+      "completion_ci95": 0.0,
+      "collisions_total": 0,
+      "mean_rejections": 0.0
+    },
+    {
+      "planner": "mpc_rollout",
+      "scenario": "straight_clear",
+      "safety": true,
+      "n_seeds": 3,
+      "completion_rate": 1.0,
+      "completion_ci95": 0.0,
+      "collisions_total": 0,
+      "mean_rejections": 0.0
+    },
+    {
+      "planner": "pure_pursuit",
+      "scenario": "curve_clear",
+      "safety": false,
+      "n_seeds": 3,
+      "completion_rate": 1.0,
+      "completion_ci95": 0.0,
+      "collisions_total": 0,
+      "mean_rejections": 0.0
+    },
+    {
+      "planner": "pure_pursuit",
+      "scenario": "curve_clear",
+      "safety": true,
+      "n_seeds": 3,
+      "completion_rate": 1.0,
+      "completion_ci95": 0.0,
+      "collisions_total": 0,
+      "mean_rejections": 0.0
+    },
+    {
+      "planner": "pure_pursuit",
+      "scenario": "intersection_turn",
+      "safety": false,
+      "n_seeds": 3,
+      "completion_rate": 1.0,
+      "completion_ci95": 0.0,
+      "collisions_total": 0,
+      "mean_rejections": 0.0
+    },
+    {
+      "planner": "pure_pursuit",
+      "scenario": "intersection_turn",
+      "safety": true,
+      "n_seeds": 3,
+      "completion_rate": 1.0,
+      "completion_ci95": 0.0,
+      "collisions_total": 0,
+      "mean_rejections": 0.0
+    },
+    {
+      "planner": "pure_pursuit",
+      "scenario": "lead_vehicle_braking",
+      "safety": false,
+      "n_seeds": 3,
+      "completion_rate": 0.0,
+      "completion_ci95": 0.0,
+      "collisions_total": 3,
+      "mean_rejections": 0.0
+    },
+    {
+      "planner": "pure_pursuit",
+      "scenario": "lead_vehicle_braking",
+      "safety": true,
+      "n_seeds": 3,
+      "completion_rate": 0.0,
+      "completion_ci95": 0.0,
+      "collisions_total": 0,
+      "mean_rejections": 19.0
+    },
+    {
+      "planner": "pure_pursuit",
+      "scenario": "narrow_irregular",
+      "safety": false,
+      "n_seeds": 3,
+      "completion_rate": 1.0,
+      "completion_ci95": 0.0,
+      "collisions_total": 0,
+      "mean_rejections": 0.0
+    },
+    {
+      "planner": "pure_pursuit",
+      "scenario": "narrow_irregular",
+      "safety": true,
+      "n_seeds": 3,
+      "completion_rate": 1.0,
+      "completion_ci95": 0.0,
+      "collisions_total": 0,
+      "mean_rejections": 0.0
+    },
+    {
+      "planner": "pure_pursuit",
+      "scenario": "pedestrian_crossing",
+      "safety": false,
+      "n_seeds": 3,
+      "completion_rate": 1.0,
+      "completion_ci95": 0.0,
+      "collisions_total": 0,
+      "mean_rejections": 0.0
+    },
+    {
+      "planner": "pure_pursuit",
+      "scenario": "pedestrian_crossing",
+      "safety": true,
+      "n_seeds": 3,
+      "completion_rate": 1.0,
+      "completion_ci95": 0.0,
+      "collisions_total": 0,
+      "mean_rejections": 2.0
+    },
+    {
+      "planner": "pure_pursuit",
+      "scenario": "s_curve_clear",
+      "safety": false,
+      "n_seeds": 3,
+      "completion_rate": 1.0,
+      "completion_ci95": 0.0,
+      "collisions_total": 0,
+      "mean_rejections": 0.0
+    },
+    {
+      "planner": "pure_pursuit",
+      "scenario": "s_curve_clear",
+      "safety": true,
+      "n_seeds": 3,
+      "completion_rate": 1.0,
+      "completion_ci95": 0.0,
+      "collisions_total": 0,
+      "mean_rejections": 0.0
+    },
+    {
+      "planner": "pure_pursuit",
+      "scenario": "static_obstacle",
+      "safety": false,
+      "n_seeds": 3,
+      "completion_rate": 1.0,
+      "completion_ci95": 0.0,
+      "collisions_total": 0,
+      "mean_rejections": 0.0
+    },
+    {
+      "planner": "pure_pursuit",
+      "scenario": "static_obstacle",
+      "safety": true,
+      "n_seeds": 3,
+      "completion_rate": 0.0,
+      "completion_ci95": 0.0,
+      "collisions_total": 0,
+      "mean_rejections": 41.0
+    },
+    {
+      "planner": "pure_pursuit",
+      "scenario": "straight_clear",
+      "safety": false,
+      "n_seeds": 3,
+      "completion_rate": 1.0,
+      "completion_ci95": 0.0,
+      "collisions_total": 0,
+      "mean_rejections": 0.0
+    },
+    {
+      "planner": "pure_pursuit",
+      "scenario": "straight_clear",
+      "safety": true,
+      "n_seeds": 3,
+      "completion_rate": 1.0,
+      "completion_ci95": 0.0,
+      "collisions_total": 0,
+      "mean_rejections": 0.0
+    }
+  ],
+  "diagnosis": "All static_obstacle rejections were the predicted-collision term (41/41 sampled). TTC and clearance sweeps changed nothing: rejected plans pass <1.8 m from the obstacle centre, outside both swept clearance thresholds' discriminating range. Fallback-only rejection deadlocks: from a stop, the obstacle remains ahead, so every replan is rejected.",
+  "recovery_mode": [
+    {
+      "scenario": "static_obstacle",
+      "planner": "pure_pursuit",
+      "route_completed": true,
+      "collision": false,
+      "rejections": 5,
+      "recoveries": 3
+    },
+    {
+      "scenario": "static_obstacle",
+      "planner": "mpc_rollout",
+      "route_completed": false,
+      "collision": false,
+      "rejections": 4,
+      "recoveries": 0
+    },
+    {
+      "scenario": "lead_vehicle_braking",
+      "planner": "pure_pursuit",
+      "route_completed": false,
+      "collision": false,
+      "rejections": 6,
+      "recoveries": 5
+    },
+    {
+      "scenario": "lead_vehicle_braking",
+      "planner": "mpc_rollout",
+      "route_completed": false,
+      "collision": false,
+      "rejections": 0,
+      "recoveries": 0
+    },
+    {
+      "scenario": "pedestrian_crossing",
+      "planner": "pure_pursuit",
+      "route_completed": true,
+      "collision": false,
+      "rejections": 3,
+      "recoveries": 1
+    },
+    {
+      "scenario": "pedestrian_crossing",
+      "planner": "mpc_rollout",
+      "route_completed": true,
+      "collision": false,
+      "rejections": 1,
+      "recoveries": 0
+    }
+  ]
+}
