@@ -1,0 +1,7 @@
+numpy>=1.26
+pytest>=8.0
+# Optional, only for the real LatentDrive model:
+# onnxruntime>=1.17        # CPU correctness path
+# onnxruntime-gpu>=1.17    # GPU path (match your CUDA version)
+# Optional, for the FastAPI inference service sketch in docs/ARCHITECTURE.md:
+# fastapi, uvicorn, pydantic

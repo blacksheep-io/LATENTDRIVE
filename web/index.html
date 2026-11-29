@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LATENTDRIVE Lab</title>
+<style>
+:root{--bg:#14161a;--panel:#1d2026;--line:#2e323b;--txt:#d7dae0;--mut:#8b919c;--acc:#d8a24a;--ok:#6fbf73;--bad:#e0655f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.45 "Segoe UI",system-ui,sans-serif}
+header{padding:10px 16px;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+header b{letter-spacing:.14em}header span{color:var(--mut);font-size:12px}
+main{display:grid;grid-template-columns:1fr 320px;gap:10px;padding:10px}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px}
+h3{margin:0 0 8px;font-size:12px;letter-spacing:.12em;color:var(--mut);text-transform:uppercase}
+canvas{width:100%;background:#101216;border:1px solid var(--line);border-radius:6px}
+label{display:block;margin:8px 0 3px;color:var(--mut);font-size:12px}
+select,button{width:100%;padding:8px;background:#262a31;color:var(--txt);border:1px solid var(--line);border-radius:6px;margin-bottom:6px}
+button{cursor:pointer}button.primary{background:var(--acc);color:#17130a;font-weight:600;border:none}
+.row{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px dotted var(--line)}
+.row b{font-variant-numeric:tabular-nums}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.note{font-size:12px;color:var(--mut)} .warn{color:var(--acc)}
+input[type=checkbox]{accent-color:var(--acc)}
+</style></head><body>
+<header><b>LATENTDRIVE LAB</b><span>World view · lightweight simulator (same model as latentdrive/sim/world.py)</span>
+<span id="clock"></span></header>
+<main>
+<section class="panel"><h3>01 · World View</h3>
+<canvas id="cv" width="900" height="520"></canvas>
+<p class="note">Amber = planned 4 s trajectory (40 poses, 0.1 s steps — the LatentDrive output contract). Grey = route. Red discs = obstacles. This view runs the <b>pure-pursuit / MPC-lite baselines</b>, not the neural model.</p>
+</section>
+<aside>
+<div class="panel"><h3>06/07 · Scenario &amp; Safety</h3>
+<label>Scenario</label><select id="scen">
+<option value="straight">Straight — clear</option><option value="curve">Curve — clear</option>
+<option value="scurve">S-curve — clear</option><option value="obstacle">Static obstacle</option>
+<option value="lead">Lead vehicle (slower)</option><option value="ped">Pedestrian crossing</option></select>
+<label>Planner</label><select id="planner"><option value="pp">Pure pursuit (baseline)</option><option value="mpc">MPC-lite rollout (baseline)</option></select>
+<label><input type="checkbox" id="safety"> Independent safety monitor + stop fallback</label>
+<button class="primary" id="play">▶ Run / Pause</button><button id="reset">Reset scenario</button>
+</div>
+<div class="panel" style="margin-top:10px"><h3>09 · Live metrics (measured in this tab)</h3>
+<div class="row"><span>Speed</span><b id="m_v">0.0 m/s</b></div>
+<div class="row"><span>Lateral error to route</span><b id="m_lat">0.00 m</b></div>
+<div class="row"><span>Route progress</span><b id="m_prog">0%</b></div>
+<div class="row"><span>Safety rejections</span><b id="m_rej">0</b></div>
+<div class="row"><span>Status</span><b id="m_status">ready</b></div>
+</div>
+<div class="panel" style="margin-top:10px"><h3>03 · World Model Inspector</h3>
+<p class="note"><b>Original LatentDrive (not loaded in browser):</b> V-JEPA ViT-L encoder 304M + planning head 6M · video <code>[B,3,4,256,512]</code> · status <code>[B,16]</code> · plan <code>[B,40,3]</code> · ONNX opset 18 · Apache-2.0 · weights 1.24 GB (1-cam), not bundled.</p>
+<p class="note warn">No neural prediction is shown or implied here. Run the Python platform with the real .onnx file for Phase 3.</p>
+</div>
+</aside></main>
+<script>
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+const routes={straight:[[0,0],[200,0]],curve:Array.from({length:40},(_,i)=>{const t=i/39*Math.PI/2;return[60*Math.sin(t),60*(1-Math.cos(t))]}),
+scurve:Array.from({length:60},(_,i)=>{const x=i/59*180;return[x,12*Math.sin(x/45)]}),
+obstacle:[[0,0],[200,0]],lead:[[0,0],[200,0]],ped:[[0,0],[200,0]]};
+const scenObs={straight:[],curve:[],scurve:[],obstacle:[{x:45,y:0,r:1.2}],lead:[{x:30,y:0,r:1.4,vx:4}],ped:[{x:55,y:-6,r:.5,vy:1.2}]};
+let S,running=false,timer=null;
+function resample(pts){const out=[pts[0]];for(let i=1;i<pts.length;i++){let p=pts[i];while(Math.hypot(p[0]-out[out.length-1][0],p[1]-out[out.length-1][1])>1){const a=out[out.length-1],d=[p[0]-a[0],p[1]-a[1]],n=Math.hypot(...d);out.push([a[0]+d[0]/n,a[1]+d[1]/n]);}out.push(p);}return out;}
+function reset(){const k=document.getElementById('scen').value;S={route:resample(routes[k]),obs:JSON.parse(JSON.stringify(scenObs[k])),
+ego:{x:0,y:0,yaw:0,v:0},rej:0,done:false,msg:'running',plan:[]};
+S.arc=S.route.map((_,i)=>i);draw();}
+function project(x,y){let bi=0,bd=1e9;S.route.forEach((p,i)=>{const d=Math.hypot(p[0]-x,p[1]-y);if(d<bd){bd=d;bi=i;}});return{s:bi,lat:bd};}
+function control(st,steerFixed){const ld=Math.max(3,.6*Math.max(st.v,1)),pr=project(st.x,st.y),g=S.route[Math.min(pr.s+Math.round(ld),S.route.length-1)];
+let goal=[g[0],g[1]];const fx=Math.cos(st.yaw),fy=Math.sin(st.yaw),lx=-fy,ly=fx;
+for(const o of S.obs){const rx=o.x-st.x,ry=o.y-st.y,f=rx*fx+ry*fy,l=rx*lx+ry*ly;
+if(document.getElementById('planner').value==='pp'&&f>0&&f<ld+6&&Math.abs(l)<3){const gl=(o.x-goal[0])*lx+(o.y-goal[1])*ly;goal=[goal[0]+lx*(gl>0?-2.2:2.2),goal[1]+ly*(gl>0?-2.2:2.2)];}}
+let alpha=Math.atan2(goal[1]-st.y,goal[0]-st.x)-st.yaw;alpha=Math.atan2(Math.sin(alpha),Math.cos(alpha));
+let steer=steerFixed!==undefined?steerFixed:Math.atan2(2*2.7*Math.sin(alpha),ld);
+let acc=Math.max(-4,Math.min(2.5,.8*(8-st.v)));
+for(const o of S.obs){const rx=o.x-st.x,ry=o.y-st.y,f=rx*fx+ry*fy,l=rx*lx+ry*ly;if(f>0&&f<10&&Math.abs(l)<1.6)acc=Math.min(acc,f<6?-3:-1);}
+return{acc,steer};}
+function bike(st,acc,steer,dt){steer=Math.max(-.55,Math.min(.55,steer));acc=Math.max(-6,Math.min(3.5,acc));
+const v=Math.max(0,st.v+acc*dt),yaw=st.yaw+(v>1e-6?v/2.7*Math.tan(steer):0)*dt;
+return{x:st.x+v*Math.cos(yaw)*dt,y:st.y+v*Math.sin(yaw)*dt,yaw,v};}
+function planTraj(){const mode=document.getElementById('planner').value;let st={...S.ego},out=[];
+if(mode==='pp'){for(let i=0;i<40;i++){const c=control(st);st=bike(st,c.acc,c.steer,.1);out.push(st);}}
+else{let best=null,bc=1e18;for(let si=-7;si<=7;si++)for(const acc of[-3,-1,.5,2]){let s2={...S.ego},o=[],cost=0;
+for(let i=0;i<40;i++){s2=bike(s2,acc,si*.05,.1);o.push({...s2});const pr=project.call?null:null;const d=Math.min(...S.route.map(p=>Math.hypot(p[0]-s2.x,p[1]-s2.y)));cost+=2*d*d+.05*(s2.v-8)**2+.4*(si*.05)**2;
+for(const ob of S.obs){const dd=Math.hypot(ob.x-s2.x,ob.y-s2.y);if(dd<ob.r+2.2)cost+=60*(ob.r+2.2-dd)**2;}}
+if(cost<bc){bc=cost;best=o;}}out=best;}
+return out;}
+function safetyReject(traj){for(const p of traj)for(const o of S.obs){if(Math.hypot(o.x-p.x,o.y-p.y)<o.r+1.1)return true;}return false;}
+function step(){if(S.done)return;const traj=planTraj();S.plan=traj;
+if(document.getElementById('safety').checked&&safetyReject(traj)){S.rej++;S.ego.v=Math.max(0,S.ego.v-3*.1);}
+else{const c=control(S.ego);S.ego=bike(S.ego,c.acc,c.steer,.1);}
+for(const o of S.obs){o.x+=(o.vx||0)*.1;o.y+=(o.vy||0)*.1;}
+for(const o of S.obs)if(Math.hypot(o.x-S.ego.x,o.y-S.ego.y)<o.r+1.1){S.done=true;S.msg='COLLISION';}
+const pr=project(S.ego.x,S.ego.y);if(pr.lat>4.3){S.done=true;S.msg='OFF-ROAD';}
+if(pr.s>=S.route.length-2){S.done=true;S.msg='ROUTE COMPLETE';}
+document.getElementById('m_v').textContent=S.ego.v.toFixed(1)+' m/s';
+document.getElementById('m_lat').textContent=pr.lat.toFixed(2)+' m';
+document.getElementById('m_prog').textContent=Math.round(100*pr.s/(S.route.length-1))+'%';
+document.getElementById('m_rej').textContent=S.rej;
+const ms=document.getElementById('m_status');ms.textContent=S.done?S.msg:'running';ms.className=(S.msg==='COLLISION'||S.msg==='OFF-ROAD')?'bad':'ok';
+draw();}
+function draw(){ctx.clearRect(0,0,900,520);const xs=S.route.map(p=>p[0]),ys=S.route.map(p=>p[1]);
+const x0=Math.min(...xs)-10,x1=Math.max(...xs)+10,y0=Math.min(...ys)-14,y1=Math.max(...ys)+14;
+const sc=Math.min(900/(x1-x0),520/(y1-y0)),ox=-x0*sc,oy=520-(-y0*sc);
+const X=x=>x*sc+ox,Y=y=>520-(y*sc+ ( -y0*sc)) - (520- (y1-y0)*sc)/1*0 + 0; // simple fit below
+const YY=y=> (y1-y)*sc; const XX=x=>(x-x0)*sc;
+ctx.strokeStyle='#4a505c';ctx.lineWidth=5;ctx.beginPath();S.route.forEach((p,i)=>i?ctx.lineTo(XX(p[0]),YY(p[1])):ctx.moveTo(XX(p[0]),YY(p[1])));ctx.stroke();
+if(S.plan.length){ctx.strokeStyle='#d8a24a';ctx.lineWidth=2;ctx.beginPath();S.plan.forEach((p,i)=>i?ctx.lineTo(XX(p.x),YY(p.y)):ctx.moveTo(XX(p.x),YY(p.y)));ctx.stroke();}
+for(const o of S.obs){ctx.fillStyle='#e0655f';ctx.beginPath();ctx.arc(XX(o.x),YY(o.y),Math.max(4,o.r*sc),0,7);ctx.fill();}
+ctx.save();ctx.translate(XX(S.ego.x),YY(S.ego.y));ctx.rotate(-S.ego.yaw);ctx.fillStyle='#d7dae0';ctx.fillRect(-9,-4.5,18,9);ctx.fillStyle='#d8a24a';ctx.fillRect(4,-4.5,5,9);ctx.restore();}
+document.getElementById('play').onclick=()=>{running=!running;if(running){timer=setInterval(step,50);}else clearInterval(timer);};
+document.getElementById('reset').onclick=()=>{clearInterval(timer);running=false;reset();};
+document.getElementById('scen').onchange=reset;document.getElementById('planner').onchange=reset;
+setInterval(()=>document.getElementById('clock').textContent=new Date().toLocaleTimeString(),1000);
+reset();
+</script></body></html>

@@ -1,0 +1,11 @@
+__pycache__/
+.venv/
+*.pyc
+models/
+*.onnx
+*.engine
+.pytest_cache/
+
+# Binary artefacts: delivered with the portable ZIP, not via GitHub snapshot
+results/*.png
+docs/*.pdf
