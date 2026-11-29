@@ -1,0 +1,52 @@
+{
+  "model_file": "camfront-rptw-lane2-e1.onnx",
+  "model_size_bytes": 1242142104,
+  "onnx_inputs": {
+    "video": [
+      "batch",
+      3,
+      4,
+      256,
+      512
+    ],
+    "status": [
+      "batch",
+      16
+    ]
+  },
+  "input_video_shape": [
+    1,
+    3,
+    4,
+    256,
+    512
+  ],
+  "input_status_shape": [
+    1,
+    16
+  ],
+  "output_plan_shape": [
+    1,
+    40,
+    3
+  ],
+  "plan_first_pose": [
+    0.6005414724349976,
+    -0.008158187381923199,
+    -0.0575462244451046
+  ],
+  "plan_last_pose": [
+    30.4223575592041,
+    1.0856049060821533,
+    -0.0003749283205252141
+  ],
+  "plan_finite": true,
+  "latency_ms_this_machine": [
+    10668.9,
+    10568.7,
+    7901.9
+  ],
+  "machine": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "processor": "x86_64",
+  "note": "CPU ONNX Runtime in a shared cloud VM. Synthetic inputs: pipeline correctness only, NOT driving quality, NOT RTX 3060 performance."
+}
